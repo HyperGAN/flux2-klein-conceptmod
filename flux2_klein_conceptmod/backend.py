@@ -85,7 +85,7 @@ class KleinBackend(Backend):
         from diffusers import Flux2KleinPipeline
 
         self.pipe = Flux2KleinPipeline.from_pretrained(
-            model_id, torch_dtype=torch.bfloat16)
+            model_id, dtype=torch.bfloat16)
         # 4B DiT + ~4B Qwen3 + VAE: park the VAE; encoder is staged.
         self.pipe.vae.to("cpu")
         self.pipe.text_encoder.to(self.device)
